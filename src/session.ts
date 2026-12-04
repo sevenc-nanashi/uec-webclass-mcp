@@ -182,23 +182,19 @@ class Session {
     const availableYears = await page
       .locator('select[name="year"] > option')
       .evaluateAll((options) =>
-        options.map(
-          (option): TimetableTargetOption => ({
-            name: option.textContent?.trim() ?? "",
-            id: option.getAttribute("value") ?? "",
-          }),
-        ),
+        options.map((option): TimetableTargetOption => ({
+          name: option.textContent?.trim() ?? "",
+          id: option.getAttribute("value") ?? "",
+        })),
       );
 
     const availableSemesters = await page
       .locator('select[name="semester"] > option')
       .evaluateAll((options) =>
-        options.map(
-          (option): TimetableTargetOption => ({
-            name: option.textContent?.trim() ?? "",
-            id: option.getAttribute("value") ?? "",
-          }),
-        ),
+        options.map((option): TimetableTargetOption => ({
+          name: option.textContent?.trim() ?? "",
+          id: option.getAttribute("value") ?? "",
+        })),
       );
     const currentYear = await page
       .locator('select[name="year"] > option[selected]')
@@ -237,10 +233,11 @@ class Session {
                 const name = (
                   link.childNodes[0]?.textContent?.trim() ?? ""
                 ).replace("» ", "");
-                // NOTE: 名前的に締め切りアラート以外も入りそう...
-                const hasDeadlineAlert = !!cell.querySelector(
-                  ".course-contents-info",
-                );
+                const contentsInfo =
+                  cell.querySelector(".course-contents-info")?.textContent ||
+                  "";
+                const hasDeadlineAlert =
+                  contentsInfo.includes("締切が近い課題があります");
                 courses.push({
                   weekday: weekdayRow[index],
                   period,
