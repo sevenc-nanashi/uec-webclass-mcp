@@ -12,6 +12,11 @@
 - `UEC_PASSWORD`：電通大アカウントのパスワード
 - `UEC_TOTP_URL`：TOTPのQRコードのURL（例：`otpauth://totp/axiole:xxxx?secret=xxxx&issuer=axiole`)
 
+- `MCP_ALLOWED_HOSTS`（任意）：`Host` で既定の `localhost` などに加えて許可するホスト名（例：`MCP_ALLOWED_HOSTS=mcp,example.com`）
+- `MCP_ALLOWED_ORIGINS`（任意）：`Origin` で既定の `localhost` などに加えて許可するホスト名（例：`MCP_ALLOWED_ORIGINS=app.example.com,admin.example.com`）
+
+どちらもスキームやポートを含めず、ホスト名をカンマ区切りで指定します。
+
 ## Docker
 
 `main`へのpushで`latest`、`v*`タグへのpushで同名のタグをGHCRに公開します。PRではビルドのみを実行します。
